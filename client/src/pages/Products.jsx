@@ -5,7 +5,6 @@ import API from '../services/api';
 import ProductImageSlider from '../components/ProductImageSlider';
 
 function Products() {
-
     const [products, setProducts] = useState([]);
     const [categories, setCategories] = useState([]);
 
@@ -16,81 +15,57 @@ function Products() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
 
-    // PAGINATION STATES
     const [currentPage, setCurrentPage] = useState(1);
     const productsPerPage = 9;
 
-
     // FETCH PRODUCTS AND CATEGORIES
     useEffect(() => {
-
         const fetchData = async () => {
-
             try {
-
                 setLoading(true);
                 setError('');
 
-                const [productResponse, categoryResponse] =
-                    await Promise.all([
-                        API.get('/products/all'),
-                        API.get('/categories/all')
-                    ]);
+                const [productResponse, categoryResponse] = await Promise.all([
+                    API.get('/products/all'),
+                    API.get('/categories/all')
+                ]);
 
                 setProducts(productResponse.data.data || []);
                 setCategories(categoryResponse.data.data || []);
-
             } catch (error) {
-
                 console.error('Products Fetch Error:', error);
 
                 setError(
                     error.response?.data?.message ||
                     'Unable to load sweets. Please try again later.'
                 );
-
             } finally {
-
                 setLoading(false);
-
             }
-
         };
 
         fetchData();
-
     }, []);
 
-
-    // FILTER AND SORT PRODUCTS
+    // FILTER AND SORT
     const filteredProducts = useMemo(() => {
-
         let result = products.filter(
             product => product.isAvailable === true
         );
 
-
-        // SEARCH FILTER
         if (searchTerm.trim()) {
-
             const search = searchTerm.toLowerCase();
 
             result = result.filter(product =>
                 product.name?.toLowerCase().includes(search) ||
                 product.description?.toLowerCase().includes(search)
             );
-
         }
 
-
-        // CATEGORY FILTER
         if (selectedCategory !== 'all') {
-
             result = result.filter(product => {
-
                 const productCategoryId =
-                    product.categoryId?._id ||
-                    product.categoryId;
+                    product.categoryId?._id || product.categoryId;
 
                 const categoryMatch =
                     productCategoryId === selectedCategory;
@@ -105,267 +80,216 @@ function Products() {
                     selectedCategoryData.name?.toLowerCase();
 
                 return categoryMatch || categoryNameMatch;
-
             });
-
         }
 
-
-        // SORT PRODUCTS
         if (sortBy === 'price-low') {
-
             result.sort((a, b) => a.price - b.price);
-
         } else if (sortBy === 'price-high') {
-
             result.sort((a, b) => b.price - a.price);
-
         } else if (sortBy === 'name') {
-
             result.sort((a, b) =>
-                a.name.localeCompare(b.name)
+                (a.name || '').localeCompare(b.name || '')
             );
-
         }
 
         return result;
-
     }, [products, categories, selectedCategory, searchTerm, sortBy]);
 
-
-    // RESET PAGE WHEN FILTERS CHANGE
+    // RESET PAGINATION WHEN FILTERS CHANGE
     useEffect(() => {
-
         setCurrentPage(1);
-
     }, [selectedCategory, searchTerm, sortBy]);
 
-
-    // PAGINATION CALCULATIONS
+    // PAGINATION
     const totalPages = Math.ceil(
         filteredProducts.length / productsPerPage
     );
 
-    const indexOfLastProduct =
-        currentPage * productsPerPage;
-
-    const indexOfFirstProduct =
-        indexOfLastProduct - productsPerPage;
+    const indexOfLastProduct = currentPage * productsPerPage;
+    const indexOfFirstProduct = indexOfLastProduct - productsPerPage;
 
     const currentProducts = filteredProducts.slice(
         indexOfFirstProduct,
         indexOfLastProduct
     );
 
-
     // CLEAR FILTERS
     const clearFilters = () => {
-
         setSelectedCategory('all');
         setSearchTerm('');
         setSortBy('default');
         setCurrentPage(1);
-
     };
-
 
     // CHANGE PAGE
     const changePage = (page) => {
-
         if (page >= 1 && page <= totalPages) {
-
             setCurrentPage(page);
 
-            // Scroll back to products after changing page
             window.scrollTo({
                 top: 450,
                 behavior: 'smooth'
             });
-
         }
-
     };
 
-
     return (
-
         <>
-
-            {/* PAGE HEADER */}
-            <div className="container-fluid page-header py-6">
-
+            {/* PREMIUM PAGE HEADER */}
+            <div className="container-fluid page-header py-6 sweets-page-header">
                 <div className="container text-center">
+                    <span className="sweets-header-label">
+                        A Collection of Happiness
+                    </span>
 
-                    <h1 className="display-4 text-white mb-3">
-                        Our Sweets
+                    <h1 className="display-3 text-white mb-3">
+                        Our <span>Sweets</span>
                     </h1>
 
+                    <p className="text-white fs-5 mb-4">
+                        Discover traditional flavours and delicious moments
+                    </p>
+
                     <nav aria-label="breadcrumb">
-
                         <ol className="breadcrumb justify-content-center mb-0">
-
                             <li className="breadcrumb-item">
                                 <Link to="/" className="text-white">
                                     Home
                                 </Link>
                             </li>
 
-                            <li className="breadcrumb-item text-primary active">
+                            <li className="breadcrumb-item text-warning active">
                                 Our Sweets
                             </li>
-
                         </ol>
-
                     </nav>
-
                 </div>
-
             </div>
 
-
             {/* PRODUCTS SECTION */}
-            <div className="container-xxl py-6">
-
+            <section className="container-xxl py-6 sweets-catalogue-section">
                 <div className="container">
 
                     {/* SECTION HEADING */}
-                    <div
-                        className="text-center mx-auto mb-5"
-                        style={{ maxWidth: '600px' }}
-                    >
-
-                        <p className="text-primary text-uppercase mb-2">
+                    <div className="text-center mx-auto sweets-section-heading">
+                        <span className="sweets-section-label">
+                            <span></span>
                             Our Sweet Collection
+                            <span></span>
+                        </span>
+
+                        <h2>
+                            Explore Our <span>Delicious Sweets</span>
+                        </h2>
+
+                        <p>
+                            Discover our collection of traditional and
+                            delicious sweets, carefully presented for
+                            every occasion and every sweet craving.
                         </p>
-
-                        <h1 className="display-6 mb-3">
-                            Explore Our Delicious Sweets
-                        </h1>
-
-                        <p className="text-muted">
-                            Discover our collection of traditional
-                            and delicious sweets, freshly prepared
-                            with care.
-                        </p>
-
                     </div>
 
+                    {/* SEARCH AND FILTER PANEL */}
+                    <div className="sweets-filter-panel">
+                        <div className="row g-3 align-items-center">
 
-                    {/* SEARCH AND FILTERS */}
-                    <div className="row g-3 mb-5">
+                            {/* SEARCH */}
+                            <div className="col-lg-4 col-md-6">
+                                <label className="sweets-filter-label">
+                                    Search Sweets
+                                </label>
 
-                        {/* SEARCH */}
-                        <div className="col-lg-4 col-md-6">
+                                <div className="input-group sweets-input-group">
+                                    <span className="input-group-text">
+                                        <i className="fa fa-search"></i>
+                                    </span>
 
-                            <div className="input-group">
-
-                                <span className="input-group-text bg-white">
-                                    <i className="fa fa-search"></i>
-                                </span>
-
-                                <input
-                                    type="text"
-                                    className="form-control"
-                                    placeholder="Search sweets..."
-                                    value={searchTerm}
-                                    onChange={(e) =>
-                                        setSearchTerm(e.target.value)
-                                    }
-                                />
-
+                                    <input
+                                        type="text"
+                                        className="form-control"
+                                        placeholder="Find your favourite sweet..."
+                                        value={searchTerm}
+                                        onChange={(e) =>
+                                            setSearchTerm(e.target.value)
+                                        }
+                                    />
+                                </div>
                             </div>
 
+                            {/* CATEGORY */}
+                            <div className="col-lg-3 col-md-6">
+                                <label className="sweets-filter-label">
+                                    Select Category
+                                </label>
+
+                                <select
+                                    className="form-select sweets-select"
+                                    value={selectedCategory}
+                                    onChange={(e) =>
+                                        setSelectedCategory(e.target.value)
+                                    }
+                                >
+                                    <option value="all">All Categories</option>
+
+                                    {categories.map(category => (
+                                        <option
+                                            key={category._id}
+                                            value={category._id}
+                                        >
+                                            {category.name}
+                                        </option>
+                                    ))}
+                                </select>
+                            </div>
+
+                            {/* SORT */}
+                            <div className="col-lg-3 col-md-6">
+                                <label className="sweets-filter-label">
+                                    Sort Products
+                                </label>
+
+                                <select
+                                    className="form-select sweets-select"
+                                    value={sortBy}
+                                    onChange={(e) =>
+                                        setSortBy(e.target.value)
+                                    }
+                                >
+                                    <option value="default">Default Sorting</option>
+                                    <option value="price-low">Price: Low to High</option>
+                                    <option value="price-high">Price: High to Low</option>
+                                    <option value="name">Name: A to Z</option>
+                                </select>
+                            </div>
+
+                            {/* CLEAR */}
+                            <div className="col-lg-2 col-md-6">
+                                <label className="sweets-filter-label">
+                                    &nbsp;
+                                </label>
+
+                                <button
+                                    type="button"
+                                    className="btn sweets-clear-btn w-100"
+                                    onClick={clearFilters}
+                                >
+                                    <i className="fa fa-refresh me-2"></i>
+                                    Clear Filters
+                                </button>
+                            </div>
                         </div>
-
-
-                        {/* CATEGORY FILTER */}
-                        <div className="col-lg-3 col-md-6">
-
-                            <select
-                                className="form-select"
-                                value={selectedCategory}
-                                onChange={(e) =>
-                                    setSelectedCategory(e.target.value)
-                                }
-                            >
-
-                                <option value="all">
-                                    All Categories
-                                </option>
-
-                                {categories.map(category => (
-
-                                    <option
-                                        key={category._id}
-                                        value={category._id}
-                                    >
-                                        {category.name}
-                                    </option>
-
-                                ))}
-
-                            </select>
-
-                        </div>
-
-
-                        {/* SORT FILTER */}
-                        <div className="col-lg-3 col-md-6">
-
-                            <select
-                                className="form-select"
-                                value={sortBy}
-                                onChange={(e) =>
-                                    setSortBy(e.target.value)
-                                }
-                            >
-
-                                <option value="default">
-                                    Default Sorting
-                                </option>
-
-                                <option value="price-low">
-                                    Price: Low to High
-                                </option>
-
-                                <option value="price-high">
-                                    Price: High to Low
-                                </option>
-
-                                <option value="name">
-                                    Name: A to Z
-                                </option>
-
-                            </select>
-
-                        </div>
-
-
-                        {/* CLEAR FILTERS */}
-                        <div className="col-lg-2 col-md-6">
-
-                            <button
-                                type="button"
-                                className="btn btn-outline-primary w-100"
-                                onClick={clearFilters}
-                            >
-                                <i className="fa fa-refresh me-2"></i>
-                                Clear
-                            </button>
-
-                        </div>
-
                     </div>
-
 
                     {/* PRODUCT COUNT */}
                     {!loading && !error && (
+                        <div className="sweets-result-count">
+                            <div>
+                                <span className="result-count-icon">
+                                    <i className="fa fa-cookie-bite"></i>
+                                </span>
 
-                        <div className="mb-4">
-
-                            <p className="text-muted">
-                                Showing{' '}
-                                <strong>
+                                Showing <strong>
                                     {filteredProducts.length === 0
                                         ? 0
                                         : indexOfFirstProduct + 1}
@@ -375,45 +299,28 @@ function Products() {
                                         filteredProducts.length
                                     )}
                                 </strong>
-                                {' '}of{' '}
-                                <strong>
-                                    {filteredProducts.length}
-                                </strong>
-                                {' '}sweets
-                            </p>
-
+                                {' '}of <strong>{filteredProducts.length}</strong> sweets
+                            </div>
                         </div>
-
                     )}
-
 
                     {/* LOADING */}
                     {loading && (
-
                         <div className="text-center py-5">
-
                             <div className="spinner-border text-primary"></div>
-
-                            <p className="mt-3">
-                                Loading our delicious sweets...
+                            <p className="mt-3 text-muted">
+                                Preparing our sweet collection...
                             </p>
-
                         </div>
-
                     )}
-
 
                     {/* ERROR */}
                     {!loading && error && (
-
                         <div className="alert alert-danger text-center">
-
                             <i className="fa fa-exclamation-circle me-2"></i>
-
                             {error}
 
                             <div className="mt-3">
-
                                 <button
                                     type="button"
                                     className="btn btn-outline-danger"
@@ -421,137 +328,105 @@ function Products() {
                                 >
                                     Try Again
                                 </button>
-
                             </div>
-
                         </div>
-
                     )}
-
 
                     {/* PRODUCT GRID */}
                     {!loading && !error && currentProducts.length > 0 && (
-
-                        <div className="row g-4">
-
+                        <div className="row g-4 sweets-product-grid">
                             {currentProducts.map(product => (
-
                                 <div
                                     className="col-lg-4 col-md-6"
                                     key={product._id}
                                 >
+                                    <div className="sweets-product-card">
 
-                                    <div className="product-item bg-light rounded overflow-hidden h-100 shadow-sm">
-
-
-                                        {/* PRODUCT IMAGE SLIDER */}
-                                        <div className="position-relative">
-
+                                        {/* IMAGE */}
+                                        <div className="sweets-product-image">
                                             <ProductImageSlider
                                                 images={product.images || []}
                                                 productName={product.name}
                                             />
 
                                             {product.isFeatured && (
-                                                <span className="badge bg-warning text-dark position-absolute top-0 start-0 m-3">
+                                                <span className="sweets-featured-badge">
+                                                    <i className="fa fa-star me-1"></i>
                                                     Featured
                                                 </span>
                                             )}
-
                                         </div>
 
+                                        {/* PRODUCT DETAILS */}
+                                        <div className="sweets-product-info">
+                                            <span className="sweets-product-category">
+                                                {product.category || 'Our Collection'}
+                                            </span>
 
-                                        {/* PRODUCT INFORMATION */}
-                                        <div className="p-4 text-center">
+                                            <h4>{product.name}</h4>
 
-                                            <h5 className="mb-2">
-                                                {product.name}
-                                            </h5>
-
-
-                                            <h5 className="text-primary mb-2">
+                                            <div className="sweets-product-price">
                                                 ₹{product.price}
-                                            </h5>
-
+                                            </div>
 
                                             {product.weight && (
-
-                                                <p className="text-muted mb-2">
+                                                <span className="sweets-product-weight">
+                                                    <i className="fa fa-weight me-2"></i>
                                                     {product.weight}
-                                                </p>
-
+                                                </span>
                                             )}
 
-
-                                            <p className="text-muted mb-3">
-
+                                            <p>
                                                 {product.description?.length > 90
                                                     ? `${product.description.substring(0, 90)}...`
                                                     : product.description}
-
                                             </p>
 
-
-                                            {/* DETAILS BUTTON */}
                                             <Link
                                                 to={`/products/${product._id}`}
-                                                className="btn btn-primary rounded-pill px-4"
+                                                className="sweets-details-btn"
                                             >
-
                                                 View Details
-
                                                 <i className="fa fa-arrow-right ms-2"></i>
-
                                             </Link>
-
                                         </div>
-
                                     </div>
-
                                 </div>
-
                             ))}
-
                         </div>
-
                     )}
-
 
                     {/* EMPTY STATE */}
                     {!loading && !error && filteredProducts.length === 0 && (
+                        <div className="sweets-empty-state">
+                            <div className="empty-state-icon">
+                                <i className="fa fa-cookie-bite"></i>
+                            </div>
 
-                        <div className="text-center py-5">
+                            <h3>No Sweets Found</h3>
 
-                            <i className="fa fa-cookie-bite fa-3x text-primary mb-3"></i>
-
-                            <h4>No Sweets Found</h4>
-
-                            <p className="text-muted">
+                            <p>
                                 We couldn't find any sweets matching your search.
+                                Try another search or clear your filters.
                             </p>
 
                             <button
                                 type="button"
-                                className="btn btn-primary rounded-pill px-4"
+                                className="btn btn-primary rounded-pill px-4 py-3"
                                 onClick={clearFilters}
                             >
                                 View All Sweets
                             </button>
-
                         </div>
-
                     )}
-
 
                     {/* PAGINATION */}
                     {!loading && !error && totalPages > 1 && (
+                        <div className="sweets-pagination">
 
-                        <div className="d-flex justify-content-center align-items-center flex-wrap gap-2 mt-5">
-
-                            {/* PREVIOUS BUTTON */}
                             <button
                                 type="button"
-                                className="btn btn-outline-primary rounded-pill px-3"
+                                className="pagination-arrow"
                                 disabled={currentPage === 1}
                                 onClick={() => changePage(currentPage - 1)}
                             >
@@ -559,57 +434,38 @@ function Products() {
                                 Previous
                             </button>
 
-
-                            {/* PAGE NUMBERS */}
                             {Array.from(
                                 { length: totalPages },
                                 (_, index) => index + 1
                             ).map(page => (
-
                                 <button
                                     type="button"
                                     key={page}
-                                    className={`btn rounded-circle ${
-                                        currentPage === page
-                                            ? 'btn-primary'
-                                            : 'btn-outline-primary'
+                                    className={`pagination-number ${
+                                        currentPage === page ? 'active' : ''
                                     }`}
-                                    style={{
-                                        width: '42px',
-                                        height: '42px',
-                                        padding: 0
-                                    }}
                                     onClick={() => changePage(page)}
                                 >
                                     {page}
                                 </button>
-
                             ))}
 
-
-                            {/* NEXT BUTTON */}
                             <button
                                 type="button"
-                                className="btn btn-outline-primary rounded-pill px-3"
+                                className="pagination-arrow"
                                 disabled={currentPage === totalPages}
                                 onClick={() => changePage(currentPage + 1)}
                             >
                                 Next
                                 <i className="fa fa-angle-right ms-2"></i>
                             </button>
-
                         </div>
-
                     )}
 
                 </div>
-
-            </div>
-
+            </section>
         </>
-
     );
-
 }
 
 export default Products;

@@ -103,41 +103,41 @@ function Home() {
                         />
 
                         <div className="owl-carousel-inner">
-    <div className="container">
-        <div className="row justify-content-start">
-            <div className="col-lg-8 hero-content">
+                            <div className="container">
+                                <div className="row justify-content-start">
+                                    <div className="col-lg-8 hero-content">
 
-                <div className="hero-subtitle">
-                    <span className="hero-line"></span>
-                    <span>Welcome to Krishna Sweets</span>
-                    <span className="hero-line"></span>
-                </div>
+                                        <div className="hero-subtitle">
+                                            <span className="hero-line"></span>
+                                            <span>Welcome to Krishna Sweets</span>
+                                            <span className="hero-line"></span>
+                                        </div>
 
-                <h1 className="display-1 text-light mb-4 hero-heading">
-                    A Sweet Taste of
-                    <span className="hero-highlight"> Tradition</span>
-                </h1>
+                                        <h1 className="display-1 text-light mb-4 hero-heading">
+                                            A Sweet Taste of
+                                            <span className="hero-highlight"> Tradition</span>
+                                        </h1>
 
-                <p className="text-light fs-5 mb-5 hero-description">
-                    Experience the authentic flavours of India with our
-                    delicious collection of traditional sweets, freshly
-                    prepared with love and care.
-                </p>
+                                        <p className="text-light fs-5 mb-5 hero-description">
+                                            Experience the authentic flavours of India with our
+                                            delicious collection of traditional sweets, freshly
+                                            prepared with love and care.
+                                        </p>
 
-                <div className="hero-buttons">
-                    <Link
-                        to="/products"
-                        className="btn btn-primary rounded-pill py-3 px-5 hero-button"
-                    >
-                        Explore Our Sweets
-                        <i className="fa fa-arrow-right ms-2"></i>
-                    </Link>
-                </div>
+                                        <div className="hero-buttons">
+                                            <Link
+                                                to="/products"
+                                                className="btn btn-primary rounded-pill py-3 px-5 hero-button"
+                                            >
+                                                Explore Our Sweets
+                                                <i className="fa fa-arrow-right ms-2"></i>
+                                            </Link>
+                                        </div>
 
-            </div>
-        </div>
-    </div>
-</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -172,56 +172,56 @@ function Home() {
             </div>
 
             {/* About Section */}
-           {/* About Start */}
-<div className="container-xxl py-6">
-    <div className="container">
-        <div className="about-custom-layout">
+            {/* About Start */}
+            <div className="container-xxl py-6">
+                <div className="container">
+                    <div className="about-custom-layout">
 
-            {/* Left Side - Staggered Images */}
-            <div className="about-custom-images">
-                <div className="about-image-bg"></div>
+                        {/* Left Side - Staggered Images */}
+                        <div className="about-custom-images">
+                            <div className="about-image-bg"></div>
 
-                <img
-                    src={aboutImage1}
-                    alt="Traditional sweets"
-                    className="about-photo about-photo-one"
-                />
+                            <img
+                                src={aboutImage1}
+                                alt="Traditional sweets"
+                                className="about-photo about-photo-one"
+                            />
 
-                <img
-                    src={aboutImage2}
-                    alt="Sweet shop collection"
-                    className="about-photo about-photo-two"
-                />
-            </div>
+                            <img
+                                src={aboutImage2}
+                                alt="Sweet shop collection"
+                                className="about-photo about-photo-two"
+                            />
+                        </div>
 
-            {/* Right Side - About Content */}
-            <div className="about-custom-content">
-                <div className="section-title">
-                    <p className="text-primary text-uppercase mb-2">
-                        About Us
-                    </p>
+                        {/* Right Side - About Content */}
+                        <div className="about-custom-content">
+                            <div className="section-title">
+                                <p className="text-primary text-uppercase mb-2">
+                                    About Us
+                                </p>
 
-                    <h1 className="display-6 mb-4">
-                        Discover the Sweet Taste of Krishna Sweets
-                    </h1>
+                                <h1 className="display-6 mb-4">
+                                    Discover the Sweet Taste of Krishna Sweets
+                                </h1>
+                            </div>
+
+                            <p className="mb-4">
+                                Welcome to Krishna Sweets. We take pride in offering
+                                delicious traditional sweets prepared with care and
+                                attention to quality. Visit our shop and discover
+                                a variety of sweets for every occasion.
+                            </p>
+
+                            <Link to="/about" className="btn btn-primary rounded-pill py-3 px-5">
+                                Read More
+                            </Link>
+                        </div>
+
+                    </div>
                 </div>
-
-                <p className="mb-4">
-                    Welcome to Krishna Sweets. We take pride in offering
-                    delicious traditional sweets prepared with care and
-                    attention to quality. Visit our shop and discover
-                    a variety of sweets for every occasion.
-                </p>
-
-                <Link to="/about" className="btn btn-primary rounded-pill py-3 px-5">
-                    Read More
-                </Link>
             </div>
-
-        </div>
-    </div>
-</div>
-{/* About End */}
+            {/* About End */}
 
             {/* Product Categories */}
 
@@ -351,7 +351,7 @@ function Home() {
                                                 {product.name}
                                             </h5>
 
-                                            <h5 className="text-primary mb-2">
+                                            <h5 className="featured-product-price mb-2">
                                                 ₹{product.price}
                                             </h5>
 
