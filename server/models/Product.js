@@ -36,10 +36,10 @@ const ProductSchema = new mongoose.Schema({
         required: true
     },
 
-    image: {
+    images: [{
         type: String,
         default: ''
-    },
+    }],
 
     isAvailable: {
         type: Boolean,

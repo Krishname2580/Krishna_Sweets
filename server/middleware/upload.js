@@ -25,7 +25,7 @@ const storage = multer.diskStorage({
 });
 
 const fileFilter = (req, file, cb) => {
-    const allowedTypes = /jpeg|jpg|png|webp/;
+    const allowedTypes = /jpeg|jpg|jfif|png|webp/;
     const extension = path.extname(file.originalname).toLowerCase();
     const mimeType = allowedTypes.test(file.mimetype);
 

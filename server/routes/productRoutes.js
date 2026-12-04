@@ -20,7 +20,7 @@ router.get('/:id', (req, res) =>
 router.post(
     '/create',
     AdminAuth,
-    upload.single('image'),
+    upload.array('images', 5),
     (req, res) => ProductController.createProduct(req, res)
 );
 
@@ -28,7 +28,7 @@ router.post(
 router.put(
     '/update/:id',
     AdminAuth,
-    upload.single('image'),
+    upload.array('images', 5),
     (req, res) => ProductController.updateProduct(req, res)
 );
 

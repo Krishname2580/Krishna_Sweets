@@ -17,9 +17,14 @@ class ProductController {
                 isFeatured
             } = req.body;
 
-            const image = req.file
-                ? `/uploads/${req.file.filename}`
-                : req.body.image || '';
+            // const image = req.file
+            //     ? `/uploads/${req.file.filename}`
+            //     : req.body.image || '';
+
+            const images = req.files
+                ? req.files.map(file => `/uploads/${file.filename}`)
+                : [];
+
 
             const product = new Product({
                 name,
@@ -27,7 +32,7 @@ class ProductController {
                 description,
                 price,
                 weight,
-                image,
+                images,
                 isAvailable,
                 isFeatured
             });
@@ -130,10 +135,30 @@ class ProductController {
 
             const updateData = { ...req.body };
 
-            if (req.file) {
-                updateData.image = `/uploads/${req.file.filename}`;
-            }
+            // if (req.file) {
+            //     updateData.image = `/uploads/${req.file.filename}`;
+            // }
 
+            if (req.files && req.files.length > 0) {
+                const newImages = req.files.map(
+                    file => `/uploads/${file.filename}`
+                );
+
+                const existingProduct = await Product.findById(id);
+
+                if (!existingProduct) {
+                    return res.status(404).json({
+                        success: false,
+                        message: 'Product Not Found'
+                    });
+                }
+
+                updateData.images = [
+                    ...(existingProduct.images || []),
+                    ...newImages
+                ];
+            }
+            
             const updatedProduct = await Product.findByIdAndUpdate(
                 id,
                 updateData,
